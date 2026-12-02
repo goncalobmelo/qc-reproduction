@@ -7,12 +7,16 @@ from gymnasium.spaces import Box
 import imageio
 import h5py
 
-import robomimic.utils.env_utils as EnvUtils
-import robomimic.utils.file_utils as FileUtils
-import robomimic.utils.env_utils as EnvUtils
-import robomimic.utils.obs_utils as ObsUtils
-from robomimic import DATASET_REGISTRY
-
+try:
+    import robomimic.utils.env_utils as EnvUtils
+    import robomimic.utils.file_utils as FileUtils
+    import robomimic.utils.env_utils as EnvUtils
+    import robomimic.utils.obs_utils as ObsUtils
+    from robomimic import DATASET_REGISTRY
+    ROBOMIMIC_AVAILABLE = True
+except ImportError:
+    ROBOMIMIC_AVAILABLE = False
+    
 from utils.datasets import Dataset
 
 
@@ -28,7 +32,9 @@ low_dim_keys = {"low_dim": ('robot0_eef_pos',
     'robot0_eef_quat',
     'robot0_gripper_qpos',
     'object')}
-ObsUtils.initialize_obs_modality_mapping_from_dict(low_dim_keys)
+
+if ROBOMIMIC_AVAILABLE:
+    ObsUtils.initialize_obs_modality_mapping_from_dict(low_dim_keys)
 
 
 def _get_max_episode_length(env_name):

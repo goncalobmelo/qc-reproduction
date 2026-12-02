@@ -68,7 +68,7 @@ def setup_wandb(
     project='project',
     group=None,
     name=None,
-    mode='online',
+    mode=os.environ.get('WANDB_MODE', 'online'),
 ):
     """Set up Weights & Biases for logging."""
     wandb_output_dir = tempfile.mkdtemp()
