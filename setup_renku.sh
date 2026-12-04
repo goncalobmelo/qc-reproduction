@@ -1,6 +1,8 @@
 #!/bin/bash
 set -e
 
+export LD_LIBRARY_PATH=/layers/paketo-buildpacks_cpython/cpython/lib:$LD_LIBRARY_PATH
+
 VENV=/home/renku/work/.venv
 if [ ! -x "$VENV/bin/python" ]; then
   /layers/paketo-buildpacks_cpython/cpython/bin/python3 -m venv "$VENV"
