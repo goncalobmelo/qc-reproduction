@@ -9,6 +9,7 @@ if [ ! -x "$VENV/bin/python" ]; then
 fi
 export PATH="$VENV/bin:$PATH"
 
+pip install "setuptools<81"
 grep -v -E "^(labmaze|dm_control)==" requirements.txt > requirements-renku.txt
 pip install --no-deps -r requirements-renku.txt
 pip install --no-deps dm_control==1.0.28
