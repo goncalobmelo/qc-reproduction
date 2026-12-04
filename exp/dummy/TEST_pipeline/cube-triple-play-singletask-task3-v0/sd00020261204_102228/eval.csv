@@ -1,2 +1,0 @@
-avg_gripper_contact_length,num_gripper_contacts,prev_qpos,prev_qvel,qpos,qvel,control,time,success,total.timesteps,episode.final_reward,episode.return,episode.length,episode.duration,step
-0.0,0.0,-0.18480178422839982,0.003744549413814936,-0.18456649754779378,0.002317621655656188,33.630566002438314,50.10000000001527,0.0,25500.0,-3.0,-3000.0,1000.0,3.3618119859695437,4999

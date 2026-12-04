@@ -1,2 +1,0 @@
-actor/actor_loss,actor/bc_flow_loss,actor/distill_loss,critic/critic_loss,critic/q_max,critic/q_mean,critic/q_min,grad/max,grad/min,grad/norm,step
-212.53175,0.25570446,0.012318511,11.780408,-158.87192,-212.70013,-220.99957,6.661823,-9.452492,434.61557,5000
