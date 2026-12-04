@@ -10,6 +10,7 @@ PUSH_EVERY=${PUSH_EVERY:-1800}
 
 bash setup_renku.sh
 export PATH=/home/renku/work/.venv/bin:$PATH
+export LD_LIBRARY_PATH=/layers/paketo-buildpacks_cpython/cpython/lib:$LD_LIBRARY_PATH
 
 git config user.email "goncalo.pereirabaptistademelo@uzh.ch"
 git config user.name "Goncalo (Renku job)"
