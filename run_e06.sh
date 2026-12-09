@@ -7,6 +7,7 @@ SAVE_INTERVAL=${SAVE_INTERVAL:-100000}
 RUN_GROUP=${RUN_GROUP:-E06_QCFQL_h5}
 SEED=${SEED:-0}
 PUSH_EVERY=${PUSH_EVERY:-1800}
+HORIZON=${HORIZON:-5}
 
 bash setup_renku.sh
 export PATH=/home/renku/work/.venv/bin:$PATH
@@ -33,7 +34,7 @@ WANDB_MODE=disabled XLA_PYTHON_CLIENT_PREALLOCATE=false MUJOCO_GL=disable \
   --env_name=cube-triple-play-singletask-task3-v0 \
   --sparse=False \
   --offline_steps=$OFFLINE_STEPS --online_steps=$ONLINE_STEPS \
-  --agent.alpha=100 --horizon_length=5 \
+  --agent.alpha=100 --horizon_length=$HORIZON \
   --seed=$SEED --save_interval=$SAVE_INTERVAL
 
 kill $PUSH_PID 2>/dev/null || true
